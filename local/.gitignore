@@ -1,0 +1,4 @@
+/cache/
+/logs/
+*.log
+.settings_extra.php

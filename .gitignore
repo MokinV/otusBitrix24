@@ -1,4 +1,10 @@
+# Игнорировать всё в корне репозитория
 /*
-!/local/
-!/.gitignore
-!/composer.json
+
+# Разрешить папку local и всё, что в ней находится
+!/local
+
+!.gitignore
+!README.md
+!.gitlab-ci.yml
+!/robots.txt

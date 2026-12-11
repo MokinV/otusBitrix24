@@ -1,4 +1,6 @@
 /cache/
 /logs/
 *.log
-.settings_extra.php
+
+/vendor/
+composer.phar

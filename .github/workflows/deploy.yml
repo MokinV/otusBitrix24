@@ -1,0 +1,30 @@
+name: Deploy prod
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: prod            # self-hosted runner с ярлыком prod
+    steps:
+      - name: Deploy (git pull)
+        run: |
+          cd ~/slavam5k.beget.tech/public_html
+          git pull origin main
+
+      - name: Проверить, менялись ли composer-файлы
+        id: composer
+        run: |
+          cd ~/slavam5k.beget.tech/public_html
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1 \
+             && git diff --name-only HEAD~1 HEAD \
+                -- local/composer.json local/composer.lock \
+             | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Composer install
+        if: steps.composer.outputs.changed == 'true'
+        working-directory: ~/slavam5k.beget.tech/public_html/local
+        run: composer install --no-dev --no-interaction --optimize-autoloader

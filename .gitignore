@@ -4,6 +4,8 @@
 # Разрешить папку local и всё, что в ней находится
 !/local
 
+!/.github
+
 !.gitignore
 !README.md
 !.gitlab-ci.yml

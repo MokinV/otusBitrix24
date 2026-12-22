@@ -14,14 +14,14 @@ jobs:
     steps:
       - name: Deploy (git pull)
         run: |
-          cd /home/c/co248446/public_html
+          cd ~/public_html
           git fetch origin main
           git reset --hard origin/main
 
       - name: Проверить, менялись ли composer-файлы
         id: composer
         run: |
-          cd /home/c/co248446/public_html
+          cd ~/public_html
           if git rev-parse --verify HEAD~1 >/dev/null 2>&1 \
              && git diff --name-only HEAD~1 HEAD \
                 -- local/composer.json local/composer.lock \
@@ -31,5 +31,5 @@ jobs:
 
       - name: Composer install
         if: steps.composer.outputs.changed == 'true'
-        working-directory: /home/c/co248446/public_html/local
+        working-directory: ~/public_html/local
         run: composer install --no-dev --no-interaction --optimize-autoloader

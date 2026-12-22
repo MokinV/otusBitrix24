@@ -12,7 +12,7 @@ return [
                     'assertion_throws_exception' => true,
                     'assertion_error_type' => 256,
                     'log' => [
-                        'class_name' => \App\Debug\Log::class,
+                        //'class_name' => \App\Debug\Log::class,
                         'settings' => [
                             'file' => 'local/logs/exceptions.log',
                             'log_size' => 1000000,
@@ -23,7 +23,7 @@ return [
         ],
     'composer' => [
         'value' => [
-            'config_path' => $_SERVER['DOCUMENT_ROOT'] . '/local/composer.json'
+            //'config_path' => $_SERVER['DOCUMENT_ROOT'] . '/local/composer.json'
         ]
     ]
 ];

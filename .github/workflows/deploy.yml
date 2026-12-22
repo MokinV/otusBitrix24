@@ -1,5 +1,9 @@
 name: Deploy prod
 
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main]
@@ -10,13 +14,14 @@ jobs:
     steps:
       - name: Deploy (git pull)
         run: |
-          cd ~/slavam5k.beget.tech/public_html
-          git pull origin main
+          cd /home/c/co248446/public_html
+          git fetch origin main
+          git reset --hard origin/main
 
       - name: Проверить, менялись ли composer-файлы
         id: composer
         run: |
-          cd ~/slavam5k.beget.tech/public_html
+          cd /home/c/co248446/public_html
           if git rev-parse --verify HEAD~1 >/dev/null 2>&1 \
              && git diff --name-only HEAD~1 HEAD \
                 -- local/composer.json local/composer.lock \
@@ -26,5 +31,5 @@ jobs:
 
       - name: Composer install
         if: steps.composer.outputs.changed == 'true'
-        working-directory: ~/slavam5k.beget.tech/public_html/local
+        working-directory: /home/c/co248446/public_html/local
         run: composer install --no-dev --no-interaction --optimize-autoloader

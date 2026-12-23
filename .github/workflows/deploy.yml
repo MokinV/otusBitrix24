@@ -5,8 +5,9 @@ concurrency:
   cancel-in-progress: false
 
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
+  workflow_dispatch:   # останется только ручной запуск, если нужен
 
 jobs:
   deploy:

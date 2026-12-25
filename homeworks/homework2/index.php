@@ -9,11 +9,14 @@ $APPLICATION->SetTitle("ДЗ #2: Отладка и логирование");
 Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css');
 
 ?>
-    <h1 class="mb-3"><? $APPLICATION->ShowTitle() ?></h1>
+    <h1 class="mb-3"><?
+        $APPLICATION->ShowTitle() ?></h1>
 
     <h4 class="mb-3">Пояснительная записка</h4>
     <div style="color: red;font-style: italic;">
-        Тут добавить описание того что и как было реализовано.
+        <p>Создан общий класс для логирования local/App/Debug/Log.php и переопределения системного логера</p>
+        <p>Подключен composer через .settings_extra.php</p>
+        <p>Автозагрузка классов через composer</p>
     </div>
     <br>
     <br>
@@ -28,21 +31,21 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         </div>
         <ul class="list-group list-group-flush">
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/homeworks/homework2/writelog.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    local/logs/log_custom.log
+                    Просмотр writelog.php
                 </span>
                     <span class="badge bg-success">
-                    Файл лога из п1 ДЗ
+                    Просмотр файла writelog.php из п1 ДЗ
                 </span>
                 </a>
             </li>
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/homeworks/homework2/writelog.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    writelog.php
+                   Выполнить writelog.php
                 </span>
                     <span class="badge bg-secondary">
                     Добавление в лог из п1 ДЗ
@@ -50,10 +53,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
                 </a>
             </li>
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/homeworks/homework2/clearlog.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    clearlog.php
+                    Выполнить clearlog.php
                 </span>
                     <span class="badge bg-warning">
                     Очистить лог из п1 ДЗ
@@ -81,21 +84,21 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         </div>
         <ul class="list-group list-group-flush">
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/homeworks/homework2/writeexception.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    local/logs/exceptions.log
+                    Просмотр writeexception.php
                 </span>
                     <span class="badge bg-primary">
-                    Файл лога из п2 ДЗ
+                   Просмотр файла лога из п2 ДЗ
                 </span>
                 </a>
             </li>
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/homeworks/homework2/writeexception.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    writeexception.php
+                    Выполнить writeexception.php
                 </span>
                     <span class="badge bg-success">
                     Добавление в лог из п2 ДЗ
@@ -103,10 +106,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
                 </a>
             </li>
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/homeworks/homework2/clearexception.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    clearexception.php
+                    Выполнить clearexception.php
                 </span>
                     <span class="badge bg-secondary">
                     Очистить лог из п2 ДЗ
@@ -128,4 +131,5 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
     </div>
 
 
-<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
+<?
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

@@ -1,11 +1,6 @@
 <?php
 
-
 namespace App\Debug;
-
-/*
- * \App\Debug\Log::addLog('OnBeforeHLEAdd');
- */
 
 use Bitrix\Main\Application;
 use Bitrix\Main\Diag\ExceptionHandlerFormatter;
@@ -14,6 +9,7 @@ use Bitrix\Main\IO\Directory;
 use Bitrix\Main\IO\File;
 use Bitrix\Main\IO\FileNotFoundException;
 use Bitrix\Main\Type\DateTime;
+use Throwable;
 
 class Log extends FileExceptionHandlerLog
 {
@@ -46,7 +42,7 @@ class Log extends FileExceptionHandlerLog
         $message,
         bool $clear = false,
         string $fileName = 'custom',
-        bool $timeVersion = true
+        bool $timeVersion = false
     ): void {
         $name = $fileName;
 
@@ -86,8 +82,8 @@ class Log extends FileExceptionHandlerLog
     }
 
     /**
-     * @param $exception
-     * @param $logType
+     * @param Throwable $exception
+     * @param int $logType
      * @return void
      */
     public function write($exception, $logType): void
